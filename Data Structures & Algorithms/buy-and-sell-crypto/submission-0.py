@@ -1,20 +1,16 @@
 class Solution:
     def maxProfit(self, prices: List[int]) -> int:
+        max_profit = 0
         i, j = 0, 1
-        n = len(prices)
-        if n <= 1:
-            return 0
 
-        profit = 0
-        while j < n and i < n:
-            if i > j:
-                j += 1
-            if prices[i] < prices[j]:
-                if prices[j] - prices[i] > profit:
-                    profit = prices[j] - prices[i]
-            else:
+        while i < j and j < len(prices):
+            if prices[j] <= prices[i]:
                 i = j
-            j += 1
-        return profit
+                j = i + 1
+            else:
+                profit = prices[j] - prices[i]
+                if profit > max_profit:
+                    max_profit = profit
+                j += 1
 
-        
+        return max_profit
