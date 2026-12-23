@@ -6,17 +6,21 @@
 
 class Solution:
     def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:
-        dummy =  ListNode(0, head)
-        first, second = head, dummy
-        while n > 0:
-            first = first.next
-            n -= 1
+        start = head
+        def dfs(head, prev):
+            nonlocal start
+            if head == None:
+                return 0
+            count = dfs(head.next, head) + 1
+
+            if count == n:
+                if prev == None:
+                    start = head.next
+                else:
+                    prev.next = head.next
+                
+            return count
         
-        prev = None
-        while first:
-            prev = second
-            second = second.next
-            first = first.next
+        dfs(head, None)
+        return start
         
-        second.next = second.next.next
-        return dummy.next
