@@ -1,30 +1,29 @@
 class Solution:
     def threeSum(self, nums: List[int]) -> List[List[int]]:
-        hashmap = {}
-        n = len(nums)
+        res = []
         nums.sort()
-        for i in range(n):
-            hashmap[nums[i]] = hashmap.get(nums[i], 0) + 1
-            
-        result = []
 
-        for i in range(len(nums)):
-            
-            hashmap[nums[i]] -= 1
-            if i and nums[i - 1] == nums[i]:
+        for i, a in enumerate(nums):
+            if a > 0:
+                break
+            if i > 1 and a == nums[i - 1]:
                 continue
-            for j in range(i + 1, len(nums)):
-                hashmap[nums[j]] -= 1
-                if j > (i + 1) and nums[j - 1] == nums[j]:
-                    continue
-                s = nums[i] + nums[j]
-                target = 0 - s
-                h = hashmap.get(target)
-                
-                if h != None:
-                    if (hashmap[target] > 0):
-                        result.append([nums[i], nums[j], target])
-            for j in range(i + 1, len(nums)):
-                hashmap[nums[j]] += 1
-         
-        return result
+            
+            l, r = i + 1, len(nums) - 1
+            while l < r:
+                tsum = a + nums[l] + nums[r]
+
+                if tsum > 0:
+                    r -= 1
+                elif tsum < 0:
+                    l += 1
+                else: 
+                    res.append([a, nums[l], nums[r]])
+                l += 1
+                r -= 1
+                while nums[l] == nums[l - 1] and l < r:
+                    l += 1
+        return res
+        
+
+
