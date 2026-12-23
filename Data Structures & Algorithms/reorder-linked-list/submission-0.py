@@ -6,30 +6,32 @@
 
 class Solution:
     def reorderList(self, head: Optional[ListNode]) -> None:
-        slow, fast = head, head.next
+        def findMid(h1, h2):
+            if not h1 or not h2.next or not h2.next.next:
+                return h1
+            return findMid(h1.next, h2.next.next)
+        
+        def reverse(head, prev):
+            if not head:
+                return prev
+            tmp = head.next
+            head.next = prev
+            return reverse(tmp, head)
+        
+        def merge(h1, h2):
+            if not h1 or not h2:
+                return h1 or h2
+            tmp1 = h1.next
+            tmp2 = h2.next
+            h1.next = h2
+            h2.next = merge(tmp1, tmp2)
+            return h1
+        
+        mid = findMid(head, head)
+        h2 = mid.next
+        mid.next = None
+        h2 = reverse(h2, None)
+        merge(head, h2)
 
-        while fast and fast.next:
-            slow = slow.next
-            fast = fast.next.next
-        
-        lst2 = slow.next
-        slow.next = None
-        
 
-        
-        prev = None
-        while lst2:
-            tem = lst2.next
-            lst2.next = prev
-            prev = lst2
-            lst2 = tem
-
-        c1, c2 = head, prev
-        while c2:
-            tem1, tem2 = c1.next, c2.next
-            c1.next = c2
-            c2.next = tem1
-            c1 = tem1
-            c2 = tem2
-        
-            
+                
