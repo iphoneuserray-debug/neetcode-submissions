@@ -9,10 +9,4 @@ class Solution:
     def maxDepth(self, root: Optional[TreeNode]) -> int:
         if not root:
             return 0
-        
-        left = self.maxDepth(root.left)
-        right = self.maxDepth(root.right)
-        if left >= right:
-            return left + 1
-        else:
-            return right + 1
+        return max(self.maxDepth(root.left) + 1, self.maxDepth(root.right) + 1)
