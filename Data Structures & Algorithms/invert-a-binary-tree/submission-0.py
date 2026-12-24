@@ -7,12 +7,14 @@
 
 class Solution:
     def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:
-        if not root:
-            return None
-        self.invertTree(root.left)
-        self.invertTree(root.right)
-        tmp = root.left
-        root.left = root.right
-        root.right = tmp
-        return root
-        
+        def dfs(root):
+            if not root:
+                return root
+            if root.left or root.right:
+                tmp = root.left
+                root.left = root.right
+                root.right = tmp
+            dfs(root.left)
+            dfs(root.right)
+            return root
+        return dfs(root)
