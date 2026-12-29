@@ -1,23 +1,29 @@
 class Solution:
     def search(self, nums: List[int], target: int) -> int:
-        index = -1
-
         l, r = 0, len(nums) - 1
-        while l <= r:
+
+        while l < r:
             m = (l + r) // 2
-            print(nums[l:r+1])
-            if nums[m] == target:
-                return m
-            if nums[m] <= nums[r]:
-                if target >= nums[m] and target <= nums[r]:
-                    l = m + 1
-                else:
-                    r = m - 1
+            if nums[m] > nums[r]:
+                l = m + 1
             else:
-                if target <= nums[m] and target >= nums[l]:
-                    r = m - 1
+                r = m
+
+        pivot = l
+
+        def binary_search(left: int, right: int) -> int:
+            while left <= right:
+                mid = (left + right) // 2
+                if nums[mid] == target:
+                    return mid
+                elif nums[mid] < target:
+                    left = mid + 1
                 else:
-                    l = m + 1
-                
-        return -1
-                
+                    right = mid - 1
+            return -1
+
+        result = binary_search(0, pivot - 1)
+        if result != -1:
+            return result
+
+        return binary_search(pivot, len(nums) - 1)
